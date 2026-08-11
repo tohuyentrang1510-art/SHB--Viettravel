@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHB × Vietravel — Phương án Giải pháp Tài chính Toàn diện</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F2661A;
+    --orange-deep:#C94E10;
+    --orange-soft:#FCE3D2;
+    --navy:#0B233F;
+    --navy-2:#123259;
+    --navy-soft:#E5EAF1;
+    --cream:#FBF7EF;
+    --cream-2:#F1E8D8;
+    --ink:#181A1E;
+    --ink-soft:#565B65;
+    --gold:#A97A2E;
+    --line:#E1D5B8;
+    --white:#FFFFFF;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Be Vietnam Pro', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    position:relative;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,247,239,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:760px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 20px;
+  }
+  .lockup{ display:flex; align-items:center; gap:8px; font-weight:800; font-size:15px; letter-spacing:.02em;}
+  .lockup .shb{ color:var(--navy); }
+  .lockup .x{ color:var(--orange); font-weight:600; }
+  .lockup .vt{ color:var(--orange-deep); }
+  .topbar-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.08em;
+    color:var(--ink-soft); text-transform:uppercase; border:1px solid var(--line);
+    padding:4px 9px; border-radius:99px; background:var(--white);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:56px 22px 46px;
+    background:
+      radial-gradient(120% 90% at 12% -10%, rgba(242,102,26,.16), transparent 55%),
+      radial-gradient(120% 90% at 100% 0%, rgba(11,35,63,.10), transparent 55%),
+      var(--cream);
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-spine{
+    position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.55;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--orange-deep); font-weight:600;
+  }
+  .eyebrow::before{
+    content:''; width:16px; height:2px; background:var(--orange); display:inline-block;
+  }
+  .hero-title{
+    position:relative; z-index:1;
+    font-size:clamp(30px, 7.4vw, 46px);
+    line-height:1.06;
+    font-weight:900;
+    letter-spacing:-.01em;
+    color:var(--navy);
+    margin-top:16px;
+    max-width:11ch;
+  }
+  .hero-sub{
+    position:relative; z-index:1;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft);
+    font-size:13.5px;
+    margin-top:10px;
+    letter-spacing:.03em;
+  }
+  .hero-desc{
+    position:relative; z-index:1;
+    margin-top:22px;
+    font-size:16.5px;
+    line-height:1.6;
+    color:#2b2f36;
+    max-width:46ch;
+  }
+  .hero-meta{
+    position:relative; z-index:1;
+    margin-top:28px;
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:.03em;
+    background:var(--white);
+    border:1px solid var(--line);
+    color:var(--navy);
+    padding:7px 12px;
+    border-radius:99px;
+  }
+  .chip b{ color:var(--orange-deep); }
+
+  /* ---------- section shell ---------- */
+  section{ padding:52px 22px; position:relative; }
+  section.alt{ background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  section.navy{ background:var(--navy); color:var(--white); }
+  .sec-head{ margin-bottom:26px; }
+  .sec-title{
+    font-size:clamp(22px, 5.6vw, 30px);
+    font-weight:800;
+    letter-spacing:-.01em;
+    margin-top:10px;
+    color:var(--navy);
+    max-width:22ch;
+  }
+  section.navy .sec-title{ color:var(--white); }
+  section.navy .eyebrow{ color:var(--orange); }
+  .sec-desc{
+    margin-top:10px; color:var(--ink-soft); font-size:15px; line-height:1.6; max-width:52ch;
+  }
+  section.navy .sec-desc{ color:#C7D2E0; }
+
+  /* ---------- context section ---------- */
+  .context-grid{ display:grid; gap:12px; margin-top:22px; }
+  .context-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px; font-size:14.5px; line-height:1.55; color:#2b2f36;
+  }
+  .goal-cols{ display:grid; gap:14px; margin-top:28px; grid-template-columns:1fr; }
+  @media(min-width:560px){ .goal-cols{ grid-template-columns:1fr 1fr; } }
+  .goal-card{ border-radius:var(--radius); padding:20px 18px; }
+  .goal-card.vt{ background:var(--white); border:1px solid var(--line); }
+  .goal-card.shb{ background:var(--navy); color:var(--white); }
+  .goal-card h4{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    margin-bottom:12px; opacity:.85;
+  }
+  .goal-card.vt h4{ color:var(--orange-deep); }
+  .goal-card.shb h4{ color:var(--orange); }
+  .goal-card ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .goal-card li{ font-size:13.8px; line-height:1.45; padding-left:14px; position:relative; }
+  .goal-card li::before{ content:'—'; position:absolute; left:0; opacity:.5; }
+
+  /* ---------- stats / partner snapshot ---------- */
+  .stat-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:24px; }
+  @media(min-width:560px){ .stat-grid{ grid-template-columns:repeat(4,1fr); } }
+  .stat-box{
+    background:var(--white); border:1px solid var(--line); border-radius:16px;
+    padding:16px 14px;
+  }
+  .stat-num{ font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:clamp(20px,5vw,26px); color:var(--navy); }
+  .stat-num span{ color:var(--orange-deep); }
+  .stat-label{ font-size:11.8px; color:var(--ink-soft); margin-top:5px; line-height:1.35; }
+
+  .mix-wrap{ margin-top:30px; }
+  .mix-title{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; }
+  .mix-bar{ display:flex; width:100%; height:34px; border-radius:8px; overflow:hidden; border:1px solid var(--line); }
+  .mix-seg{ display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#fff; }
+  .mix-legend{ display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:12px; }
+  .mix-legend span{ font-size:12px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; }
+  .mix-dot{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .channel-row{ display:flex; gap:12px; margin-top:26px; }
+  .channel-box{ flex:1; background:var(--white); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .channel-bar{ height:8px; border-radius:99px; background:var(--navy-soft); margin-top:8px; overflow:hidden; }
+  .channel-fill{ height:100%; background:var(--orange); border-radius:99px; }
+
+  /* ---------- pain points ---------- */
+  .pain-grid{ display:grid; gap:14px; margin-top:26px; }
+  @media(min-width:560px){ .pain-grid{ grid-template-columns:1fr 1fr; } }
+  .pain-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 18px;
+  }
+  .pain-num{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--orange-deep); font-weight:600; letter-spacing:.06em;
+  }
+  .pain-card h4{ font-size:16.5px; font-weight:700; color:var(--navy); margin:8px 0 8px; }
+  .pain-card p{ font-size:13.6px; line-height:1.55; color:var(--ink-soft); }
+
+  /* ---------- solutions grid (7) ---------- */
+  .sol-grid{ display:grid; gap:12px; margin-top:24px; grid-template-columns:1fr; }
+  @media(min-width:560px){ .sol-grid{ grid-template-columns:1fr 1fr; } }
+  .sol-card{
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:17px;
+    display:flex; gap:13px; align-items:flex-start;
+  }
+  .sol-badge{
+    flex:0 0 auto; width:34px; height:34px; border-radius:10px;
+    background:var(--orange-soft); color:var(--orange-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:13px;
+  }
+  .sol-card h5{ font-size:14.5px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .sol-card p{ font-size:12.8px; color:var(--ink-soft); line-height:1.5; }
+
+  /* ---------- pillars (5) ---------- */
+  .pillar-list{ margin-top:26px; display:flex; flex-direction:column; gap:0; border-top:1px solid rgba(255,255,255,.15); }
+  .pillar-row{
+    display:grid; grid-template-columns:44px 1fr; gap:16px;
+    padding:18px 0; border-bottom:1px solid rgba(255,255,255,.15);
+  }
+  .pillar-num{ font-family:'IBM Plex Mono', monospace; color:var(--orange); font-weight:700; font-size:15px; }
+  .pillar-row h5{ font-size:15.5px; font-weight:700; color:#fff; margin-bottom:5px; }
+  .pillar-row p{ font-size:13px; color:#C7D2E0; line-height:1.55; }
+
+  /* ---------- roadmap timeline ---------- */
+  .timeline{ position:relative; margin-top:34px; padding-left:26px; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(180deg, var(--navy), var(--orange));
+    border-radius:2px;
+  }
+  .tl-item{ position:relative; padding-bottom:34px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-26px; top:2px; width:14px; height:14px; border-radius:50%;
+    background:var(--white); border:3px solid var(--orange);
+  }
+  .tl-phase{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.08em; color:var(--orange-deep); font-weight:700; text-transform:uppercase;
+  }
+  .tl-time{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); margin-left:8px; }
+  .tl-item h5{ font-size:17px; font-weight:800; color:var(--navy); margin:6px 0 8px; }
+  .tl-item p.tl-desc{ font-size:13.6px; color:var(--ink-soft); line-height:1.55; margin-bottom:10px; }
+  .tl-tags{ display:flex; flex-wrap:wrap; gap:7px; }
+  .tl-tags span{
+    font-size:11.6px; background:var(--white); border:1px solid var(--line); color:#2b2f36;
+    padding:5px 10px; border-radius:99px;
+  }
+
+  /* ---------- governance ---------- */
+  .gov-grid{ display:grid; gap:14px; margin-top:26px; }
+  @media(min-width:560px){ .gov-grid{ grid-template-columns:repeat(3,1fr); } }
+  .gov-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:20px 18px;
+    border-top:4px solid var(--orange);
+  }
+  .gov-card .cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--orange-deep); letter-spacing:.08em; text-transform:uppercase; font-weight:700; }
+  .gov-card h5{ font-size:16px; font-weight:700; color:var(--navy); margin:8px 0 6px; }
+  .gov-card p{ font-size:13px; color:var(--ink-soft); line-height:1.5; }
+  .gov-freq{
+    display:inline-block; margin-top:10px; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    background:var(--navy-soft); color:var(--navy); padding:4px 10px; border-radius:99px;
+  }
+  .sla-strip{
+    margin-top:20px; display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
+  }
+  @media(min-width:560px){ .sla-strip{ grid-template-columns:repeat(5,1fr); } }
+  .sla-box{ background:var(--white); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:left; }
+  .sla-box .n{ font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--orange-deep); font-size:15px; }
+  .sla-box .l{ font-size:11px; color:var(--ink-soft); margin-top:4px; line-height:1.3; }
+
+  /* ---------- financial impact ---------- */
+  .impact-hero{
+    margin-top:24px; text-align:left; background:linear-gradient(135deg, var(--navy), var(--navy-2));
+    border-radius:22px; padding:30px 24px; position:relative; overflow:hidden;
+  }
+  .impact-hero::after{
+    content:''; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%;
+    background:radial-gradient(circle, rgba(242,102,26,.35), transparent 70%);
+  }
+  .impact-num{ font-family:'IBM Plex Mono', monospace; font-weight:700; color:#fff; font-size:clamp(34px,9vw,50px); position:relative; z-index:1; }
+  .impact-num span{ color:var(--orange); }
+  .impact-cap{ color:#C7D2E0; font-size:13.5px; margin-top:8px; max-width:40ch; position:relative; z-index:1; }
+  .impact-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px; }
+  @media(min-width:560px){ .impact-grid{ grid-template-columns:repeat(4,1fr); } }
+  .impact-box{ background:var(--white); border:1px solid var(--line); border-radius:16px; padding:16px 14px; }
+  .impact-box .n{ font-family:'IBM Plex Mono', monospace; font-weight:700; color:var(--orange-deep); font-size:clamp(19px,5vw,24px); }
+  .impact-box .l{ font-size:11.5px; color:var(--ink-soft); margin-top:5px; line-height:1.35; }
+
+  .nonfin-grid{ display:grid; gap:10px; margin-top:22px; }
+  .nonfin-row{
+    display:flex; gap:14px; align-items:flex-start; background:var(--white);
+    border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+  }
+  .nonfin-letter{
+    flex:0 0 auto; width:30px; height:30px; border-radius:8px; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:12.5px;
+  }
+  .nonfin-row h5{ font-size:14px; font-weight:700; color:var(--navy); margin-bottom:3px; }
+  .nonfin-row p{ font-size:12.6px; color:var(--ink-soft); line-height:1.5; }
+
+  /* ---------- footer / cta ---------- */
+  footer{
+    background:var(--navy); color:#fff; padding:56px 22px 40px; text-align:left;
+  }
+  .footer-title{ font-size:clamp(22px,5.6vw,30px); font-weight:800; max-width:16ch; line-height:1.12; }
+  .footer-desc{ margin-top:12px; color:#C7D2E0; font-size:14.5px; max-width:46ch; line-height:1.6; }
+  .footer-meta{ margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; }
+  .footer-meta .chip{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18); color:#fff; }
+  .footer-meta .chip b{ color:var(--orange); }
+  .footer-bottom{
+    margin-top:36px; padding-top:20px; border-top:1px solid rgba(255,255,255,.15);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8FA0B8; letter-spacing:.03em;
+  }
+
+  /* ---------- back to top ---------- */
+  .totop{
+    position:fixed; right:18px; bottom:18px; z-index:60;
+    width:44px; height:44px; border-radius:50%; background:var(--orange); color:#fff;
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    box-shadow:0 8px 20px rgba(11,35,63,.28);
+    opacity:0; pointer-events:none; transform:translateY(10px);
+    transition:opacity .3s ease, transform .3s ease;
+    font-size:18px;
+  }
+  .totop.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="lockup"><span class="shb">SHB</span><span class="x">×</span><span class="vt">Vietravel</span></div>
+    <div class="topbar-tag">Hồ sơ hợp tác</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="hero-spine" viewBox="0 0 400 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 360 -10 C 300 60, 420 140, 340 200 C 260 260, 380 320, 320 430" stroke="#F2661A" stroke-width="2" fill="none" opacity="0.35"/>
+      <path d="M 390 -10 C 330 70, 450 150, 370 210 C 290 270, 410 330, 350 430" stroke="#0B233F" stroke-width="1.4" fill="none" opacity="0.25"/>
+    </svg>
+    <span class="eyebrow">Comprehensive Financial Service Plan</span>
+    <h1 class="hero-title">Phương án Giải pháp Tài chính Toàn diện</h1>
+    <div class="hero-sub">SHB × CTY CP DU LỊCH VIETRAVEL (VTV)</div>
+    <p class="hero-desc">Đề xuất hợp tác chiến lược giữa SHB và Vietravel — cùng kiến tạo hệ sinh thái tài chính tích hợp cho toàn chuỗi giá trị du lịch, từ khách hàng cá nhân, doanh nghiệp MICE đến mạng lưới đối tác upstream &amp; downstream.</p>
+    <div class="hero-meta">
+      <span class="chip">Ngành: <b>Du lịch — Lữ hành</b></span>
+      <span class="chip">Giai đoạn kỳ vọng: <b>2027–2031</b></span>
+      <span class="chip">Định hướng: <b>Ngân hàng hệ sinh thái</b></span>
+    </div>
+  </div>
+
+  <!-- 01 CONTEXT -->
+  <section id="s1">
+    <div class="sec-head reveal">
+      <span class="eyebrow">01 · Bối cảnh &amp; mục tiêu</span>
+      <h2 class="sec-title">Vì sao SHB chọn đồng hành cùng Vietravel</h2>
+      <p class="sec-desc">Ngành du lịch bước vào chu kỳ tăng trưởng mới, hành vi khách hàng dịch chuyển mạnh sang trải nghiệm số hoá toàn hành trình — từ tìm kiếm, đặt dịch vụ, thanh toán đến chăm sóc sau chuyến đi.</p>
+    </div>
+    <div class="context-grid">
+      <div class="context-card reveal">Vietravel đang đẩy mạnh chuyển đổi số toàn diện, mở rộng nền tảng OTA, tập trung phân khúc MICE và xây dựng hệ sinh thái dịch vụ giá trị gia tăng cao — cần một đối tác tài chính đồng hành, không chỉ cung cấp sản phẩm đơn lẻ.</div>
+      <div class="context-card reveal">SHB xác định Vietravel là đối tác chiến lược ngành du lịch, với lợi thế mạng lưới khách hàng doanh nghiệp — cá nhân và nền tảng ngân hàng số, hướng tới vai trò đồng phát triển thị trường và khai thác hệ sinh thái.</div>
+    </div>
+    <div class="goal-cols">
+      <div class="goal-card vt reveal">
+        <h4>Mục tiêu · Vietravel</h4>
+        <ul>
+          <li>Mở rộng thị trường qua tệp khách hàng SHB</li>
+          <li>Gia tăng bán chéo trong hệ sinh thái Vietravel</li>
+          <li>Tối ưu quản lý dòng tiền &amp; thanh toán</li>
+          <li>Đẩy mạnh chuyển đổi số hành trình khách hàng</li>
+          <li>Nâng trải nghiệm &amp; gắn kết qua đồng thương hiệu</li>
+        </ul>
+      </div>
+      <div class="goal-card shb reveal">
+        <h4>Mục tiêu · SHB</h4>
+        <ul>
+          <li>Mở rộng quy mô KHDN &amp; KH cá nhân qua Vietravel</li>
+          <li>Nhân rộng mô hình ngân hàng hệ sinh thái</li>
+          <li>Tăng hiện diện thương hiệu, mở rộng kênh số</li>
+          <li>Thiết lập hợp tác chiến lược dài hạn, chia sẻ dữ liệu</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 PARTNER SNAPSHOT -->
+  <section class="alt" id="s2">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 · Chân dung đối tác</span>
+      <h2 class="sec-title">Vietravel hôm nay</h2>
+      <p class="sec-desc">Doanh nghiệp lữ hành trung tâm (Anchor Enterprise) của một hệ sinh thái du lịch rộng lớn — kết nối khách hàng, đối tác và nhà cung cấp.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box reveal"><div class="stat-num">27<span>+</span></div><div class="stat-label">năm hoạt động — thành lập 24/10/1998</div></div>
+      <div class="stat-box reveal"><div class="stat-num">1.500</div><div class="stat-label">cán bộ nhân viên</div></div>
+      <div class="stat-box reveal"><div class="stat-num">~7.200<span> tỷ</span></div><div class="stat-label">doanh thu năm 2025 (VNĐ)</div></div>
+      <div class="stat-box reveal"><div class="stat-num">948.533</div><div class="stat-label">lượt khách phục vụ năm 2025</div></div>
+    </div>
+
+    <div class="mix-wrap reveal">
+      <div class="mix-title">Cơ cấu doanh thu theo mảng kinh doanh</div>
+      <div class="mix-bar">
+        <div class="mix-seg" style="width:45%; background:#0B233F;">GIT 45%</div>
+        <div class="mix-seg" style="width:37%; background:#F2661A;">FIT 37%</div>
+        <div class="mix-seg" style="width:8%; background:#123259;">8%</div>
+        <div class="mix-seg" style="width:4%; background:#C9A15C;">4%</div>
+        <div class="mix-seg" style="width:4%; background:#8FA0B8;">4%</div>
+        <div class="mix-seg" style="width:3%; background:#D8CBA8;"></div>
+      </div>
+      <div class="mix-legend">
+        <span><i class="mix-dot" style="background:#0B233F"></i>GIT — khách đoàn 45%</span>
+        <span><i class="mix-dot" style="background:#F2661A"></i>FIT — khách lẻ 37%</span>
+        <span><i class="mix-dot" style="background:#123259"></i>Công ty thành viên 8%</span>
+        <span><i class="mix-dot" style="background:#C9A15C"></i>Inbound 4%</span>
+        <span><i class="mix-dot" style="background:#8FA0B8"></i>Công ty góp vốn 4%</span>
+        <span><i class="mix-dot" style="background:#D8CBA8"></i>Dịch vụ khác 3%</span>
+      </div>
+    </div>
+
+    <div class="channel-row reveal">
+      <div class="channel-box">
+        <div class="mix-title" style="margin-bottom:2px;">Tour outbound</div>
+        <div style="font-family:'IBM Plex Mono';font-weight:700;color:var(--navy);font-size:20px;">70–80%</div>
+        <div class="channel-bar"><div class="channel-fill" style="width:75%"></div></div>
+      </div>
+      <div class="channel-box">
+        <div class="mix-title" style="margin-bottom:2px;">Kênh bán trực tiếp</div>
+        <div style="font-family:'IBM Plex Mono';font-weight:700;color:var(--navy);font-size:20px;">72%</div>
+        <div class="channel-bar"><div class="channel-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PAIN POINTS -->
+  <section id="s3">
+    <div class="sec-head reveal">
+      <span class="eyebrow">03 · Điểm đau &amp; nhu cầu</span>
+      <h2 class="sec-title">Bốn nhóm vấn đề cốt lõi cần tháo gỡ</h2>
+      <p class="sec-desc">Tổng hợp từ phân tích chuỗi giá trị Vietravel và hệ sinh thái upstream – downstream.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-num">01 — TĂNG TRƯỞNG DOANH THU</div>
+        <h4>Phụ thuộc kênh truyền thống &amp; OTA</h4>
+        <p>Chi phí thu hút khách hàng (CAC) tăng, vòng đời khách hàng (CLV) chưa được khai thác tối đa; tệp khách từ hệ sinh thái đối tác còn bỏ ngỏ.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">02 — DÒNG TIỀN &amp; VỐN LƯU ĐỘNG</div>
+        <h4>Doanh thu mang tính mùa vụ cao</h4>
+        <p>Chu kỳ thanh toán với nhiều nhà cung cấp khác nhau, dòng tiền phân tán trên nhiều chi nhánh, công ty thành viên và kênh bán.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">03 — VẬN HÀNH</div>
+        <h4>Khối lượng giao dịch lớn mỗi ngày</h4>
+        <p>Quy trình đối soát doanh thu, thanh toán, hoa hồng còn phức tạp; dữ liệu khách hàng &amp; giao dịch phân tán trên nhiều hệ thống.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">04 — CHUYỂN ĐỔI SỐ</div>
+        <h4>Hệ thống chưa kết nối xuyên suốt</h4>
+        <p>Website, App, ERP, CRM và nền tảng thanh toán chưa liên thông; trải nghiệm thanh toán của khách hàng chưa đồng nhất.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SOLUTIONS: revenue co-creation -->
+  <section class="alt" id="s4">
+    <div class="sec-head reveal">
+      <span class="eyebrow">04 · Giải pháp đề xuất</span>
+      <h2 class="sec-title">7 hướng đồng kiến tạo tăng trưởng doanh thu</h2>
+      <p class="sec-desc">Bán chéo sản phẩm — dịch vụ giữa hệ sinh thái SHB và Vietravel.</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card reveal"><div class="sol-badge">1</div><div><h5>Khai thác chéo KHDN</h5><p>Kết nối RM hai bên, giới thiệu doanh nghiệp có nhu cầu MICE, hội nghị, du lịch khen thưởng.</p></div></div>
+      <div class="sol-card reveal"><div class="sol-badge">2</div><div><h5>Khai thác khách hàng cá nhân</h5><p>Ưu đãi tour dành riêng CBNV SHB, mở rộng sang khách trả lương qua SHB.</p></div></div>
+      <div class="sol-card reveal"><div class="sol-badge">3</div><div><h5>Đồng thương hiệu (Co-brand)</h5><p>Gói sản phẩm, chiến dịch mang thương hiệu SHB – Vietravel cho khách Priority &amp; KHDN.</p></div></div>
+      <div class="sol-card reveal"><div class="sol-badge">4</div><div><h5>Khách hàng thân thiết (Loyalty)</h5><p>Liên kết tích – đổi điểm thưởng giữa dịch vụ ngân hàng và tour du lịch.</p></div></div>
+      <div class="sol-card reveal"><div class="sol-badge">5</div><div><h5>Ưu đãi &amp; khuyến mại liên kết</h5><p>Chương trình độc quyền cho khách SHB, đồng tài trợ ngân sách khuyến mại theo mùa.</p></div></div>
+      <div class="sol-card reveal"><div class="sol-badge">6</div><div><h5>Hợp tác tiếp thị (Co-Marketing)</h5><p>Quảng bá chéo trên Mobile Banking, Internet Banking, Fanpage và hệ thống chi nhánh.</p></div></div>
+      <div class="sol-card reveal" style="grid-column:1/-1;"><div class="sol-badge">7</div><div><h5>Kết nối &amp; mở rộng hệ sinh thái tiêu dùng</h5><p>Kết nối Vietravel với hệ sinh thái khách hàng SHB, T&amp;T Group; phát triển gói liên ngành du lịch – bảo hiểm – bán lẻ – bất động sản.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 05 PILLARS -->
+  <section class="navy" id="s5">
+    <div class="sec-head reveal">
+      <span class="eyebrow">05 · Năng lực tài chính</span>
+      <h2 class="sec-title">5 trụ cột nâng cao năng lực tài chính cho Vietravel</h2>
+      <p class="sec-desc">Từ quản trị dòng tiền tập trung đến số hoá toàn bộ chuỗi giá trị.</p>
+    </div>
+    <div class="pillar-list">
+      <div class="pillar-row reveal"><div class="pillar-num">01</div><div><h5>Quản trị dòng tiền tập trung (CMP)</h5><p>Cash Forecast theo ngày/tuần/tháng, dashboard dòng tiền toàn hệ thống — minh bạch &amp; chủ động thanh khoản.</p></div></div>
+      <div class="pillar-row reveal"><div class="pillar-num">02</div><div><h5>Thanh toán &amp; vận hành số</h5><p>eBank doanh nghiệp, kết nối ERP qua API/H2H, e-Approval nhiều cấp, đối soát tự động — rút ngắn thời gian, giảm sai sót.</p></div></div>
+      <div class="pillar-row reveal"><div class="pillar-num">03</div><div><h5>Tài trợ &amp; quản lý tài chính</h5><p>Tài trợ vốn lưu động theo mùa vụ, tài trợ nhà cung cấp, bảo lãnh dự án — tối ưu chi phí vốn.</p></div></div>
+      <div class="pillar-row reveal"><div class="pillar-num">04</div><div><h5>Quản trị doanh nghiệp số</h5><p>Ngân sách tập trung, theo dõi Budget vs Actual, Payroll &amp; dashboard đa chiều theo công ty/chi nhánh.</p></div></div>
+      <div class="pillar-row reveal"><div class="pillar-num">05</div><div><h5>Hệ sinh thái &amp; chuỗi giá trị</h5><p>Virtual Account, Collection Hub, Supply Chain Finance, QR/API thu hộ – chi hộ cho toàn mạng lưới đối tác.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 06 ROADMAP -->
+  <section id="s6">
+    <div class="sec-head reveal">
+      <span class="eyebrow">06 · Lộ trình triển khai</span>
+      <h2 class="sec-title">Ba giai đoạn — từ Quick Win đến liên kết hệ sinh thái sâu</h2>
+      <p class="sec-desc">Nguyên tắc: tạo giá trị kinh doanh trước, mở rộng giá trị tài chính sau.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <span class="tl-phase">Giai đoạn 1 — Quick Win</span><span class="tl-time">0–3 tháng</span>
+        <h5>Kích hoạt các tệp khách hàng sẵn có</h5>
+        <p class="tl-desc">Ký MOU &amp; thống nhất KPI hai chiều, ưu tiên các nghiệp vụ hai bên đã có khả năng triển khai ngay để tạo kết quả kinh doanh thực tế.</p>
+        <div class="tl-tags">
+          <span>Chi lương CBNV Vietravel</span><span>Tour cho CBNV SHB</span><span>Khai thác MICE từ KHDN SHB</span><span>Thanh toán/trả góp tour qua SHB</span>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <span class="tl-phase">Giai đoạn 2 — Phát triển hệ sinh thái</span><span class="tl-time">3–12 tháng</span>
+        <h5>Từ bán hàng đơn lẻ sang khai thác tích hợp</h5>
+        <p class="tl-desc">Mở rộng kết nối dòng tiền, khách hàng và các thành phần trong hệ sinh thái hai bên trên nền tảng số.</p>
+        <div class="tl-tags">
+          <span>Tích hợp Vietravel trên kênh số SHB</span><span>Gói tài chính — du lịch tích hợp</span><span>Thu hộ &amp; đối soát tự động</span><span>Quản lý tài khoản tập trung</span>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <span class="tl-phase">Giai đoạn 3 — Liên kết sâu</span><span class="tl-time">12–36 tháng</span>
+        <h5>Hình thành mô hình hợp tác dài hạn</h5>
+        <p class="tl-desc">Liên kết trên nền tảng công nghệ, dữ liệu và quy mô giao dịch đủ lớn giữa hai hệ sinh thái.</p>
+        <div class="tl-tags">
+          <span>KH thân thiết liên kết SHB–Vietravel</span><span>Tài chính nhúng trên nền tảng Vietravel</span><span>Tài chính cho NCC quy mô lớn</span><span>Thanh toán đa tiền tệ &amp; khách inbound</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 GOVERNANCE -->
+  <section class="alt" id="s7">
+    <div class="sec-head reveal">
+      <span class="eyebrow">07 · Cơ chế phối hợp</span>
+      <h2 class="sec-title">Mô hình quản trị hợp tác 3 cấp</h2>
+      <p class="sec-desc">Đảm bảo tốc độ triển khai và tính nhất quán chiến lược xuyên suốt hai tổ chức.</p>
+    </div>
+    <div class="gov-grid">
+      <div class="gov-card reveal">
+        <div class="cap">Cấp 1</div>
+        <h5>Ban Chỉ đạo (Joint Steering Committee)</h5>
+        <p>Quyết định chiến lược, phê duyệt sản phẩm, chính sách giá, KPI năm và xử lý vấn đề vượt thẩm quyền.</p>
+        <span class="gov-freq">Họp hàng quý</span>
+      </div>
+      <div class="gov-card reveal">
+        <div class="cap">Cấp 2</div>
+        <h5>PMO — Partnership Management Office</h5>
+        <p>Đầu mối điều phối hàng ngày: quản lý kế hoạch, theo dõi KPI, điều phối truyền thông và báo cáo.</p>
+        <span class="gov-freq">Họp hàng tuần</span>
+      </div>
+      <div class="gov-card reveal">
+        <div class="cap">Cấp 3</div>
+        <h5>Joint Working Team</h5>
+        <p>Triển khai thực tế theo quy trình Co-selling giữa các bộ phận Product, Sales, IT, Marketing hai bên.</p>
+        <span class="gov-freq">Vận hành liên tục</span>
+      </div>
+    </div>
+    <div class="sla-strip reveal">
+      <div class="sla-box"><div class="n">≤ 4h</div><div class="l">Tiếp nhận lead</div></div>
+      <div class="sla-box"><div class="n">≤ 24h</div><div class="l">Liên hệ khách hàng</div></div>
+      <div class="sla-box"><div class="n">≤ 3 ngày</div><div class="l">Hoàn thành tư vấn</div></div>
+      <div class="sla-box"><div class="n">Real-time</div><div class="l">Cập nhật trạng thái</div></div>
+      <div class="sla-box"><div class="n">≤ 24h</div><div class="l">Phản hồi lead không đạt</div></div>
+    </div>
+  </section>
+
+  <!-- 08 FINANCIAL IMPACT -->
+  <section id="s8">
+    <div class="sec-head reveal">
+      <span class="eyebrow">08 · Hiệu quả kỳ vọng</span>
+      <h2 class="sec-title">Giá trị tài chính SHB mang lại cho Vietravel</h2>
+      <p class="sec-desc">Ước tính dựa trên khai thác hệ sinh thái khách hàng của SHB, giai đoạn 2027–2031.</p>
+    </div>
+    <div class="impact-hero reveal">
+      <div class="impact-num">2.584<span> tỷ đồng</span></div>
+      <div class="impact-cap">Doanh thu tăng thêm dự kiến trong giai đoạn 2027–2031, tương đương hơn <b style="color:#fff">516 tỷ đồng/năm</b> — trong đó 82% đến từ phân khúc MICE &amp; du lịch doanh nghiệp.</div>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-box reveal"><div class="n">+8,8%</div><div class="l">tăng trưởng lượt khách so với 948.533 lượt năm 2025</div></div>
+      <div class="impact-box reveal"><div class="n">3% → 10%</div><div class="l">tỷ trọng đóng góp vào doanh thu VTV, năm 1 đến năm 5</div></div>
+      <div class="impact-box reveal"><div class="n">12.282</div><div class="l">khách hàng cá nhân mới từ tệp khách hàng SHB</div></div>
+      <div class="impact-box reveal"><div class="n">470</div><div class="l">khách hàng doanh nghiệp mới có nhu cầu MICE</div></div>
+    </div>
+
+    <div class="nonfin-grid reveal" style="margin-top:36px;">
+      <div class="mix-title" style="margin-bottom:2px;">Hiệu quả phi tài chính</div>
+      <div class="nonfin-row"><div class="nonfin-letter">A</div><div><h5>Thương hiệu &amp; trải nghiệm khách hàng</h5><p>Đồng thương hiệu, ưu đãi tích hợp nâng trải nghiệm trước – trong – sau chuyến đi.</p></div></div>
+      <div class="nonfin-row"><div class="nonfin-letter">B</div><div><h5>Truyền thông &amp; mở rộng tệp khách hàng</h5><p>Khai thác kênh truyền thông SHB để tăng độ phủ thương hiệu Vietravel.</p></div></div>
+      <div class="nonfin-row"><div class="nonfin-letter">C</div><div><h5>Năng suất vận hành &amp; quản trị</h5><p>Số hoá quy trình thu – chi – thanh toán, tăng minh bạch dòng tiền theo thời gian thực.</p></div></div>
+      <div class="nonfin-row"><div class="nonfin-letter">D</div><div><h5>Năng lực quản trị hệ sinh thái</h5><p>Nền tảng kết nối xuyên suốt Vietravel – khách hàng – đại lý – đối tác.</p></div></div>
+      <div class="nonfin-row"><div class="nonfin-letter">E</div><div><h5>Nền tảng chuyển đổi số dài hạn</h5><p>Hạ tầng số &amp; dữ liệu phục vụ các mô hình kinh doanh mới trong tương lai.</p></div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="eyebrow" style="color:var(--orange)">Kết nối hợp tác</span>
+    <h3 class="footer-title">Cùng kiến tạo hệ sinh thái tài chính — du lịch bền vững</h3>
+    <p class="footer-desc">Tài liệu tổng hợp từ Phương án Giải pháp Tài chính Toàn diện SHB dành cho Vietravel. Quét mã QR để chia sẻ hồ sơ hợp tác này với đội ngũ của bạn.</p>
+    <div class="footer-meta">
+      <span class="chip">Đối tác: <b>Công ty CP Du lịch Vietravel</b></span>
+      <span class="chip">Ngân hàng: <b>SHB</b></span>
+      <span class="chip">Trạng thái: <b>Đề xuất hợp tác chiến lược</b></span>
+    </div>
+    <div class="footer-bottom">
+      <span>SHB × VIETRAVEL — HỒ SƠ HỢP TÁC</span>
+      <span>PHIÊN BẢN INFOGRAPHIC · 2026</span>
+    </div>
+  </footer>
+
+</div>
+
+<a href="#s1" class="totop" id="totop" aria-label="Lên đầu trang">↑</a>
+
+<script>
+  // scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+  items.forEach(el=>io.observe(el));
+
+  // back to top
+  const totop = document.getElementById('totop');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 700){ totop.classList.add('show'); }
+    else{ totop.classList.remove('show'); }
+  });
+</script>
+
+</body>
+</html>
